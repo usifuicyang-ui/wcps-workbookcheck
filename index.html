@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>吳江國小習作查閱</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f5f1;--card:#fff;--ink:#23282d;--mute:#6a727a;--line:#dcdad2;--acc:#1f6f5c;--acc-ink:#fff;--soft:#e4f1ec;--warn:#b3402a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171a1c;--card:#202427;--ink:#e8eaec;--mute:#9aa3aa;--line:#33393d;--acc:#4fb597;--acc-ink:#0d1f1a;--soft:#1e3029;--warn:#e98a73}}
+:root[data-theme="dark"]{--bg:#171a1c;--card:#202427;--ink:#e8eaec;--mute:#9aa3aa;--line:#33393d;--acc:#4fb597;--acc-ink:#0d1f1a;--soft:#1e3029;--warn:#e98a73}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.35rem;margin:0}
+.sub{color:var(--mute);font-size:.9rem;margin:2px 0 16px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:1rem;margin:0 0 12px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label.f{display:flex;flex-direction:column;font-size:.85rem;color:var(--mute);gap:4px}
+input[type=text],input[type=number],input[type=date],select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+textarea{resize:vertical;min-height:60px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:var(--bg)}
+.chips label:has(input:checked){background:var(--soft);border-color:var(--acc)}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center;font-size:.9rem}
+th{background:var(--soft)}
+td.l{text-align:left}
+td.grp{font-weight:600;background:var(--bg);width:48px}
+td input[type=radio]{width:18px;height:18px;accent-color:var(--acc)}
+td input[type=text]{padding:4px 6px;min-width:120px}
+.legend{font-size:.85rem;color:var(--mute);margin-top:10px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{padding:10px 18px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink);font:inherit;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc)}
+.btn.del{border-color:var(--warn);color:var(--warn);background:transparent}
+.list .item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.list .item:last-child{border:0}
+.meta{font-size:.85rem;color:var(--mute)}
+.badge{display:inline-block;background:var(--soft);color:var(--acc);border-radius:6px;padding:0 8px;font-size:.8rem;margin-right:4px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1}
+.empty{color:var(--mute);text-align:center;padding:24px}
+[hidden]{display:none!important}
+#gate{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;padding:16px}
+.sheet{display:none}
+.sheet.open{display:block;position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.sheet .tb{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.paper{background:#fff;color:#000;padding:16px;border-radius:8px;overflow-x:auto}
+.paper h1{text-align:center;font-size:1.15rem;margin-bottom:8px}
+.paper table{min-width:640px;border-collapse:collapse;width:100%}
+.paper th,.paper td{border:1px solid #000;color:#000;background:#fff;padding:4px 6px;font-size:.85rem}
+.paper th{background:#eee}
+@media print{
+ body{background:#fff;color:#000}.wrap>*:not(.sheet){display:none!important}.sheet{display:block}
+ .sheet.open{position:static;padding:0;overflow:visible;background:#fff}.sheet .tb{display:none!important}
+ .paper{padding:0;border-radius:0}.paper table{min-width:0;font-size:11pt}.paper h1{font-size:16pt}
+ @page{size:A4;margin:12mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <h1>吳江國小習作查閱</h1>
+ <p class="sub" id="mode">連線中…</p>
+ <div class="tabs"><button id="tabForm" class="on">填寫檢核表</button><button id="tabList">已存紀錄 (<span id="cnt">0</span>)</button></div>
+
+ <div id="viewForm">
+  <div class="card"><h2>基本資料</h2>
+   <div class="grid">
+    <label class="f">學年度<select id="year"></select></label>
+    <label class="f">學期<select id="term"><option value="1">上學期</option><option value="2">下學期</option></select></label>
+    <label class="f">考試別<select id="exam"><option value="期中">期中</option><option value="期末">期末</option></select></label>
+    <label class="f">年級<select id="grade"></select></label>
+    <label class="f">班級<input type="text" id="cls" placeholder="例：甲"></label>
+    <label class="f">任課教師<input type="text" id="teacher"></label>
+    <label class="f">送檢日期<input type="date" id="date"></label>
+    <label class="f">學生人數<input type="number" id="students" min="0"></label>
+    <label class="f">提交冊數<input type="number" id="books" min="0"></label>
+   </div>
+   <label class="f" style="margin-top:12px">缺繳說明<input type="text" id="missing"></label>
+  </div>
+
+  <div class="card"><h2>調閱科目</h2><div class="chips" id="subjects"></div></div>
+
+  <div class="card"><h2>進度</h2>
+   <div class="grid">
+    <label class="f">預定進度<input type="text" id="plan" placeholder="例：第一單元~第三單元（第4-28頁）"></label>
+    <label class="f">批改進度<input type="text" id="done"></label>
+   </div>
+   <div class="row">
+    <label><input type="radio" name="match" value="符合" checked> 符合，按照進度</label>
+    <label><input type="radio" name="match" value="不符合"> 不符合，原因：</label>
+    <input type="text" id="reason" style="flex:1;min-width:160px" disabled>
+   </div>
+  </div>
+
+  <div class="card"><h2>作業調閱檢核項目</h2>
+   <div class="tbl"><table>
+    <thead><tr><th colspan="2" rowspan="2">檢核項目</th><th colspan="4">教師自評</th><th colspan="4">教務處查閱</th><th rowspan="2">改進建議</th></tr>
+    <tr><th>4</th><th>3</th><th>2</th><th>1</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
+    <tbody id="items"></tbody>
+   </table></div>
+   <p class="legend">執行情形：4 完全做到 · 3 大部分做到 · 2 少部分做到 · 1 未做到。先由任課教師自評，教務處查閱欄由教導處填寫。</p>
+  </div>
+
+  <div class="card"><h2>簽章</h2>
+   <div class="grid">
+    <label class="f">任課教師<input type="text" id="sTeacher"></label>
+    <label class="f">教導主任<input type="text" id="sDirector"></label>
+    <label class="f">校長<input type="text" id="sPrincipal"></label>
+    <label class="f">任課教師（已確認）<input type="text" id="sConfirm"></label>
+   </div>
+  </div>
+
+  <div class="btns">
+   <button class="btn" id="save">儲存紀錄</button>
+   <button class="btn ghost" id="print">列印 / 另存 PDF</button>
+   <button class="btn ghost" id="reset">清空重填</button>
+  </div>
+ </div>
+
+ <div id="viewList" hidden>
+  <div class="card"><div class="row" style="margin:0"><label><input type="checkbox" id="mine"> 只看我的</label><input type="text" id="q" placeholder="搜尋教師、班級、科目、學期" style="flex:1;min-width:180px"></div></div>
+  <div class="card list" id="list"></div>
+  <div class="btns">
+   <button class="btn ghost" id="refresh">重新整理</button>
+   <button class="btn ghost" id="csv">匯出 CSV</button>
+   <button class="btn ghost" id="json">匯出 JSON</button>
+   <button class="btn ghost" id="imp">匯入 JSON</button>
+   <input type="file" id="file" accept=".json" hidden>
+  </div>
+ </div>
+
+ <div class="sheet" id="sheet"></div>
+</div>
+<div id="gate" hidden><div class="card" style="max-width:420px;margin:12vh auto 0;text-align:center"><h2 style="font-size:1.2rem">吳江國小習作查閱</h2><p class="meta">請使用教導處名單內的 Gmail 帳號登入。</p><div id="gbtn" style="display:flex;justify-content:center;margin:16px 0"></div><p class="meta" id="gmsg" style="color:var(--warn)"></p></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== 部署前請填寫 =====
+   API_URL：Apps Script「網頁應用程式」網址（結尾是 /exec）
+   CLIENT_ID：Google OAuth 用戶端 ID（結尾是 .apps.googleusercontent.com）
+   兩者任一留空，就是「本機模式」（資料只存在各自的瀏覽器）。 */
+const API_URL="https://script.google.com/macros/s/AKfycbzFJt-H6sONKAZC2A8UFoOjz4QKUHWPeKA6rWkvRI7gqm3htcI4LgTOwO15Z783pFCmqw/exec";
+const CLIENT_ID="748960984636-th9krd51d84jv480ge4jc1fgv4ld2dit.apps.googleusercontent.com";
+const SUBJECTS=["國語習作","數學習作","生活習作","英語習作","自然習作","作文簿","社會習作","聯絡簿"];
+const ITEMS=[["習作","符合教學進度","批改詳實","追蹤複閱並批改學生訂正","加註日期、等第或分數","能有評語指導與鼓勵","準時送達","簿冊整潔完整","其他"],["聯絡簿","基本資料確實填寫","教師每天親自簽閱","適時回覆家長反應","其他"]];
+const FLAT=[];let n=1;ITEMS.forEach(g=>g.slice(1).forEach((t,i)=>FLAT.push({k:n,grp:g[0],first:i===0,span:g.length-1,t:n++ +"."+t})));
+const $=id=>document.getElementById(id);
+const KEY="wj-homework-records";
+let current=null,curUid=null,DB=false,UID=null,ADMIN=false,MYNAME="",RECS=[],TOKEN=null,EMAIL="";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function lsLoad(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}}
+function load(){return RECS}
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+async function api(action,body){
+ const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,token:TOKEN,...(body||{})})});
+ const j=await r.json();
+ if(!j.ok){if(/登入/.test(j.error||""))showGate(j.error);throw new Error(j.error||"伺服器錯誤")}
+ return j}
+async function refresh(){const j=await api("list");RECS=j.records;renderList()}
+async function saveRec(d){
+ if(DB){const ex=RECS.find(x=>x.id===d.id);const owner=ex?ex.uid:UID;
+  const c={...d};delete c.uid;await api("save",{record:c});await refresh();return owner}
+ const i=RECS.findIndex(x=>x.id===d.id);if(i>=0)RECS[i]=d;else RECS.push(d);
+ try{localStorage.setItem(KEY,JSON.stringify(RECS))}catch(e){toast("無法寫入瀏覽器儲存空間，請改用匯出")}
+ return null}
+async function delRec(r){
+ if(DB){await api("delete",{id:r.id});await refresh();return}
+ RECS=RECS.filter(x=>x!==r);try{localStorage.setItem(KEY,JSON.stringify(RECS))}catch(e){}}
+const canMod=r=>!DB||ADMIN||r.uid===UID;
+function applyPerms(){
+ const ro=!!DB&&!!current&&!!curUid&&curUid!==UID&&!ADMIN;
+ $("viewForm").querySelectorAll("input,select,textarea").forEach(x=>x.disabled=ro);
+ if(!ro){
+  $("reason").disabled=document.querySelector("[name=match]:checked").value!=="不符合";
+  if(DB&&!ADMIN){document.querySelectorAll("[name^=r][type=radio],#sDirector,#sPrincipal,[id^=adv]").forEach(x=>x.disabled=true);FLAT.forEach(r=>{})}
+ }
+ $("save").disabled=ro;
+ $("save").textContent=ro?"唯讀（他人的紀錄）":"儲存紀錄";
+}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+
+// build form
+$("grade").innerHTML=[1,2,3,4,5,6].map(g=>`<option value="${g}">${g}年</option>`).join("");
+$("year").innerHTML=Array.from({length:13},(_,i)=>113+i).map(y=>`<option value="${y}">${y}學年度</option>`).join("");
+$("subjects").innerHTML=SUBJECTS.map(s=>`<label><input type="checkbox" name="sub" value="${s}"> ${s}</label>`).join("");
+$("items").innerHTML=FLAT.map(r=>{
+ const rad=(w)=>[4,3,2,1].map(v=>`<td><input type="radio" name="${w}${r.k}" value="${v}"></td>`).join("");
+ return `<tr>${r.first?`<td class="grp" rowspan="${r.span}">${r.grp}</td>`:""}<td class="l">${r.t}</td>${rad("s")}${rad("r")}<td><input type="text" id="adv${r.k}"></td></tr>`}).join("");
+document.querySelectorAll("[name=match]").forEach(r=>r.onchange=()=>{const x=document.querySelector("[name=match]:checked").value==="不符合";$("reason").disabled=!x;if(!x)$("reason").value=""});
+
+function collect(){
+ const d={id:current||newId(),updated:Date.now(),
+  year:$("year").value,term:$("term").value,exam:$("exam").value,grade:$("grade").value,cls:$("cls").value.trim(),teacher:$("teacher").value.trim(),date:$("date").value,
+  students:$("students").value,books:$("books").value,missing:$("missing").value.trim(),
+  subjects:[...document.querySelectorAll("[name=sub]:checked")].map(x=>x.value),
+  plan:$("plan").value.trim(),done:$("done").value.trim(),
+  match:document.querySelector("[name=match]:checked").value,reason:$("reason").value.trim(),
+  scores:{},sign:{teacher:$("sTeacher").value.trim(),director:$("sDirector").value.trim(),principal:$("sPrincipal").value.trim(),confirm:$("sConfirm").value.trim()}};
+ FLAT.forEach(r=>{const s=document.querySelector(`[name=s${r.k}]:checked`),w=document.querySelector(`[name=r${r.k}]:checked`);
+  d.scores[r.k]={s:s?s.value:"",r:w?w.value:"",adv:$("adv"+r.k).value.trim()}});
+ return d}
+
+function fill(d){
+ current=d?d.id:null;
+ d=d||{grade:"1",cls:"",teacher:"",date:"",students:"",books:"",missing:"",subjects:[],plan:"",done:"",match:"符合",reason:"",scores:{},sign:{}};
+ $("year").value=d.year||"115";$("term").value=d.term||"1";$("exam").value=d.exam||"期中";$("grade").value=d.grade;$("cls").value=d.cls;$("teacher").value=d.teacher;$("date").value=d.date;
+ $("students").value=d.students;$("books").value=d.books;$("missing").value=d.missing;
+ document.querySelectorAll("[name=sub]").forEach(x=>x.checked=d.subjects.includes(x.value));
+ $("plan").value=d.plan;$("done").value=d.done;
+ document.querySelectorAll("[name=match]").forEach(x=>x.checked=x.value===d.match);
+ $("reason").disabled=d.match!=="不符合";$("reason").value=d.reason;
+ FLAT.forEach(r=>{const c=d.scores[r.k]||{s:"",r:"",adv:""};
+  document.querySelectorAll(`[name=s${r.k}],[name=r${r.k}]`).forEach(x=>x.checked=(x.name[0]==="s"?c.s:c.r)===x.value);
+  $("adv"+r.k).value=c.adv});
+ const s=d.sign||{};$("sTeacher").value=s.teacher||"";$("sDirector").value=s.director||"";$("sPrincipal").value=s.principal||"";$("sConfirm").value=s.confirm||"";
+ applyPerms();
+}
+
+function ttl(d){return `吳江國小${d.year||"115"}學年第${d.term||"1"}學期${d.exam||"期中"}習作調閱檢核表`}
+function roc(iso){if(!iso)return "　年　月　日";const[a,b,c]=iso.split("-");return `${+a-1911}年 ${+b}月 ${+c}日`}
+function label(d){return `${d.grade}年${d.cls||""}班 ${d.teacher||"（未填教師）"}`}
+
+function renderList(){
+ const all=RECS.slice();$("cnt").textContent=all.length;
+ const q=($("q").value||"").trim().toLowerCase(),mine=$("mine").checked&&!!DB;
+ const a=all.filter(d=>(!mine||d.uid===UID)&&(!q||[label(d),(d.subjects||[]).join(" "),`${d.year}學年第${d.term}學期${d.exam}`].join(" ").toLowerCase().includes(q))).sort((x,y)=>(y.updated||0)-(x.updated||0));
+ $("list").innerHTML=a.length?a.map(d=>{const own=!DB||d.uid===UID;return `<div class="item"><div><b>${esc(label(d))}</b>${DB&&own?' <span class="badge">我的</span>':""}<div class="meta">${esc(d.year||"115")}學年第${esc(d.term||"1")}學期${esc(d.exam||"期中")} · ${esc(roc(d.date))} · ${esc(d.students||0)} 人 / ${esc(d.books||0)} 冊 · 進度${esc(d.match)}</div>
+  <div>${(d.subjects||[]).map(s=>`<span class="badge">${esc(s)}</span>`).join("")}</div></div>
+  <div class="btns"><button class="btn ghost" data-o="${esc(d.id)}">${canMod(d)?"開啟":"檢視"}</button>${canMod(d)?`<button class="btn del" data-d="${esc(d.id)}">刪除</button>`:""}</div></div>`}).join(""):`<div class="empty">${all.length?"沒有符合條件的紀錄。":"尚無紀錄，填寫後按「儲存紀錄」即可出現在這裡。"}</div>`;
+}
+$("mine").onchange=renderList;$("q").oninput=renderList;
+$("list").onclick=async e=>{
+ const o=e.target.dataset.o,x=e.target.dataset.d;
+ if(o){const r=RECS.find(d=>d.id===o);if(r){fill(r);curUid=r.uid||null;applyPerms();show("form")}}
+ if(x&&confirm("確定刪除這筆紀錄？")){const r=RECS.find(d=>d.id===x);if(!r||!canMod(r))return;
+  try{await delRec(r);renderList();toast("已刪除")}catch(err){toast("刪除失敗："+err.message)}}};
+
+function show(v){$("viewForm").hidden=v!=="form";$("viewList").hidden=v!=="list";
+ $("tabForm").classList.toggle("on",v==="form");$("tabList").classList.toggle("on",v==="list");if(v==="list")renderList();window.scrollTo(0,0)}
+$("tabForm").onclick=()=>show("form");$("tabList").onclick=()=>{show("list");if(DB&&TOKEN)refresh().catch(()=>{})};
+$("refresh").onclick=()=>{if(DB)refresh().then(()=>toast("已更新")).catch(e=>toast(e.message))};
+
+$("save").onclick=async()=>{const d=collect();if(!d.teacher||!d.cls){toast("請至少填寫班級與任課教師");return}
+ $("save").disabled=true;
+ try{const uid=await saveRec(d);current=d.id;curUid=uid;renderList();toast("已儲存")}
+ catch(e){toast("儲存失敗："+e.message)}
+ finally{applyPerms()}};
+$("reset").onclick=()=>{if(confirm("清空目前表單？")){fill(null);current=null;curUid=null;if(MYNAME)$("teacher").value=MYNAME;applyPerms()}};
+
+function sheetHTML(d){
+ const sub=SUBJECTS.map(s=>(d.subjects.includes(s)?"▓":"□")+s).join("　");
+ const rows=FLAT.map(r=>{const c=d.scores[r.k]||{};const m=(w)=>[4,3,2,1].map(v=>`<td>${c[w]==v?"●":""}</td>`).join("");
+  return `<tr>${r.first?`<td rowspan="${r.span}">${r.grp}</td>`:""}<td style="text-align:left">${r.t}</td>${m("s")}${m("r")}<td>${esc(c.adv||"")}</td></tr>`}).join("");
+ const g=s=>esc(s||"");
+ return `<h1>${ttl(d)}</h1>
+ <table><tr><td>${d.grade}年 ${g(d.cls)}班</td><td>任課教師 ${g(d.teacher)}</td><td colspan="2">送檢日期 ${roc(d.date)}</td></tr>
+ <tr><td>學生人數 ${g(d.students)}</td><td>提交冊數 ${g(d.books)}</td><td colspan="2">缺繳說明 ${g(d.missing)}</td></tr>
+ <tr><td colspan="4" style="text-align:left">調閱科目：${sub}</td></tr>
+ <tr><td colspan="2" style="text-align:left">預定進度：${g(d.plan)}</td><td colspan="2" style="text-align:left">批改進度：${g(d.done)}</td></tr>
+ <tr><td colspan="4" style="text-align:left">進度不符原因：${d.match==="符合"?"■符合，按照進度　□不符合":"□符合，按照進度　■不符合，原因："+g(d.reason)}</td></tr></table>
+ <table style="margin-top:6px"><tr><th colspan="2" rowspan="2">作業調閱檢核項目</th><th colspan="4">教師自評</th><th colspan="4">教務處查閱</th><th rowspan="2">改進建議</th></tr><tr><th>4</th><th>3</th><th>2</th><th>1</th><th>4</th><th>3</th><th>2</th><th>1</th></tr>${rows}</table>
+ <p style="font-size:10pt">填表說明：先由任課教師自評，勾選適宜分數（4 完全做到；3 大部分做到；2 少部分做到；1 未做到）。</p>
+ <table><tr><td>任課教師：${g(d.sign.teacher)}</td><td>教導主任：${g(d.sign.director)}</td><td>校長：${g(d.sign.principal)}</td><td>任課教師（已確認）：${g(d.sign.confirm)}</td></tr></table>`}
+function standalone(d){return `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>習作調閱檢核表</title><style>body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;margin:16px;color:#000}h1{text-align:center;font-size:16pt}table{border-collapse:collapse;width:100%}th,td{border:1px solid #000;padding:4px 6px;text-align:center;font-size:11pt}th{background:#eee}button{padding:8px 16px;margin-bottom:10px;font-size:14px}@media print{button{display:none}@page{size:A4;margin:12mm}}</style></head><body><button onclick="print()">列印 / 另存 PDF</button>${sheetHTML(d)}</body></html>`}
+$("print").onclick=()=>{
+ const d=collect(),s=$("sheet");
+ s.innerHTML=`<div class="tb"><button class="btn" id="pgo">列印</button><button class="btn ghost" id="pdl">下載列印版（開啟後按列印或存成 PDF）</button><button class="btn ghost" id="pcl">關閉預覽</button></div><div class="paper">${sheetHTML(d)}</div>`;
+ s.classList.add("open");s.scrollTop=0;
+ $("pcl").onclick=()=>s.classList.remove("open");
+ $("pgo").onclick=()=>{try{window.print()}catch(e){toast("此環境無法直接列印，請改用下載列印版")}};
+ $("pdl").onclick=()=>dl(`習作調閱檢核表_${d.grade}年${d.cls||""}班.html`,standalone(d),"text/html")};
+
+async function dl(name,text,type){
+ const blob=new Blob([text],{type});
+ try{const D=window.claude&&await window.claude.use("downloads");
+  if(D){try{await D.save({filename:name,data:blob});toast("已儲存");return}catch(e){if(e&&e.code==="declined")return}}}catch(e){}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$("json").onclick=()=>dl("習作調閱紀錄.json",JSON.stringify(load(),null,1),"application/json");
+$("csv").onclick=()=>{
+ const head=["學年度","學期","考試別","年級","班級","任課教師","送檢日期","學生人數","提交冊數","缺繳說明","調閱科目","預定進度","批改進度","進度符合","不符原因"];
+ FLAT.forEach(r=>head.push(r.t+" 自評",r.t+" 查閱",r.t+" 建議"));
+ const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+ const lines=[head.map(q).join(",")];
+ load().forEach(d=>{const row=[d.year||"115",d.term||"1",d.exam||"期中",d.grade,d.cls,d.teacher,roc(d.date),d.students,d.books,d.missing,d.subjects.join("、"),d.plan,d.done,d.match,d.reason];
+  FLAT.forEach(r=>{const c=d.scores[r.k]||{};row.push(c.s,c.r,c.adv)});lines.push(row.map(q).join(","))});
+ dl("習作調閱紀錄.csv","\ufeff"+lines.join("\n"),"text/csv")};
+$("imp").onclick=()=>$("file").click();
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=async()=>{try{const inc=JSON.parse(r.result);if(!Array.isArray(inc))throw 0;let n=0;for(const d of inc){if(!d||typeof d!=="object")continue;const c={...d};delete c.uid;if(DB)c.id=newId();await saveRec(c);n++}renderList();toast("已匯入 "+n+" 筆")}catch(x){toast("檔案格式不正確")}};r.readAsText(f);e.target.value=""};
+
+function setMode(){$("mode").textContent=DB?`已登入：${MYNAME||EMAIL}（${EMAIL}）· ${ADMIN?"教務處／管理權限":"一般同仁"}。你只能修改自己的紀錄。`:(API_URL&&CLIENT_ID?"請先登入。":"本機模式：紀錄只存在這個瀏覽器，同仁之間不會共用（尚未設定 API_URL 與 CLIENT_ID）。")}
+function showGate(msg){TOKEN=null;try{sessionStorage.removeItem("wc-token")}catch(e){}
+ $("gmsg").textContent=msg||"";$("gate").hidden=false;
+ try{google.accounts.id.prompt()}catch(e){}}
+async function onCred(resp){
+ TOKEN=resp.credential;
+ try{
+  const j=await api("list");
+  EMAIL=j.me.email.toLowerCase();UID=EMAIL;MYNAME=j.me.name||"";ADMIN=!!j.me.admin;DB=true;
+  try{sessionStorage.setItem("wc-token",TOKEN)}catch(e){}
+  RECS=j.records;$("gate").hidden=true;$("gmsg").textContent="";
+  setMode();renderList();
+  if(!current&&!$("teacher").value)$("teacher").value=MYNAME;
+  applyPerms();
+ }catch(e){TOKEN=null;try{sessionStorage.removeItem("wc-token")}catch(x){}$("gmsg").textContent=e.message;$("gate").hidden=false}}
+function startAuth(){
+ $("gate").hidden=false;
+ const wait=setInterval(()=>{if(window.google&&google.accounts&&google.accounts.id){clearInterval(wait);
+  google.accounts.id.initialize({client_id:CLIENT_ID,callback:onCred,auto_select:true});
+  google.accounts.id.renderButton($("gbtn"),{theme:"outline",size:"large",text:"signin_with",locale:"zh-TW"});
+  let t=null;try{t=sessionStorage.getItem("wc-token")}catch(e){}
+  if(t)onCred({credential:t});else google.accounts.id.prompt();
+ }},200)}
+setInterval(()=>{if(DB&&TOKEN&&!$("viewList").hidden)refresh().catch(()=>{})},60000);
+fill(null);current=null;setMode();
+if(API_URL&&CLIENT_ID){RECS=[];renderList();startAuth()}else{RECS=lsLoad();renderList()}
+</script>
+</body>
+</html>
