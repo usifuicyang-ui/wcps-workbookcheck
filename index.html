@@ -71,6 +71,7 @@ td input[type=text]{padding:4px 6px;min-width:120px}
 <div class="wrap">
  <h1>吳江國小習作查閱</h1>
  <p class="sub" id="mode">連線中…</p>
+ <button class="btn ghost noprint" id="logout" type="button" hidden style="padding:4px 12px;margin:0 0 8px">登出</button>
  <div class="tabs"><button id="tabForm" class="on">填寫檢核表</button><button id="tabList">已存紀錄 (<span id="cnt">0</span>)</button></div>
 
  <div id="viewForm">
@@ -300,7 +301,14 @@ $("imp").onclick=()=>$("file").click();
 $("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
  r.onload=async()=>{try{const inc=JSON.parse(r.result);if(!Array.isArray(inc))throw 0;let n=0;for(const d of inc){if(!d||typeof d!=="object")continue;const c={...d};delete c.uid;if(DB)c.id=newId();await saveRec(c);n++}renderList();toast("已匯入 "+n+" 筆")}catch(x){toast("檔案格式不正確")}};r.readAsText(f);e.target.value=""};
 
-function setMode(){$("mode").textContent=DB?`已登入：${MYNAME||EMAIL}（${EMAIL}）· ${ADMIN?"教務處／管理權限":"一般同仁"}。你只能修改自己的紀錄。`:(API_URL&&CLIENT_ID?"請先登入。":"本機模式：紀錄只存在這個瀏覽器，同仁之間不會共用（尚未設定 API_URL 與 CLIENT_ID）。")}
+function setMode(){$("logout").hidden=!DB;$("mode").textContent=DB?`已登入：${MYNAME||EMAIL}（${EMAIL}）· ${ADMIN?"教務處／管理權限":"一般同仁"}。你只能修改自己的紀錄。`:(API_URL&&CLIENT_ID?"請先登入。":"本機模式：紀錄只存在這個瀏覽器，同仁之間不會共用（尚未設定 API_URL 與 CLIENT_ID）。")}
+function logout(){
+ try{google.accounts.id.disableAutoSelect()}catch(e){}
+ TOKEN=null;DB=false;EMAIL="";UID="";MYNAME="";ADMIN=false;RECS=[];current=null;
+ try{sessionStorage.removeItem("wc-token")}catch(e){}
+ try{fill(null)}catch(e){}
+ renderList();setMode();$("logout").hidden=true;$("gmsg").textContent="";$("gate").hidden=false}
+$("logout").onclick=logout;
 function showGate(msg){TOKEN=null;try{sessionStorage.removeItem("wc-token")}catch(e){}
  $("gmsg").textContent=msg||"";$("gate").hidden=false;
  try{google.accounts.id.prompt()}catch(e){}}
